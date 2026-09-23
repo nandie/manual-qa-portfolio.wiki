@@ -31,7 +31,6 @@ Test cases for Sauce Demo, covering Login, Product Browsing, Cart, and Checkout.
 
 ## Checkout
 
-|## Checkout
 
 | ID | Test Case | Steps | Expected Result | Actual Result | Pass/Fail |
 |----|-----------|-------|------------------|----------------|-----------|
