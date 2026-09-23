@@ -31,13 +31,14 @@ Test cases for Sauce Demo, covering Login, Product Browsing, Cart, and Checkout.
 
 ## Checkout
 
+|## Checkout
+
 | ID | Test Case | Steps | Expected Result | Actual Result | Pass/Fail |
 |----|-----------|-------|------------------|----------------|-----------|
-| TC-13 | Complete checkout with valid info | 1. Add item to cart 2. Click Checkout 3. Fill in first name, last name, zip 4. Click Continue 5. Click Finish | Order completes, confirmation message is shown | | |
-| TC-14 | Checkout with missing info | 1. Go to checkout info page 2. Leave a required field blank 3. Click Continue | Error message prompts for the missing field | | |
-| TC-15 | Cancel checkout | 1. Start checkout 2. Click Cancel | User is returned to the cart/product page, no order placed | | |
-| TC-16 | Order summary accuracy | 1. Add 2+ items 2. Proceed to checkout overview | Item total, tax, and total match the items in cart | | |
-
+| TC-13 | Complete checkout with valid info | 1. Add item to cart 2. Click Checkout 3. Fill in first name, last name, zip 4. Click Continue 5. Click Finish | Order completes, confirmation message is shown | Order completed, confirmation shown: "Thank you for your order! Your order has been dispatched..." | Pass |
+| TC-14 | Checkout with missing info | 1. Go to checkout info page 2. Leave a required field blank 3. Click Continue | Error message prompts for the missing field | Error shown: "Error: Last Name is required." Continue blocked | Pass |
+| TC-15 | Cancel checkout | 1. Start checkout 2. Click Cancel | User is returned to the cart/product page, no order placed | Returned to cart page, item still present, no order placed | Pass |
+| TC-16 | Order summary accuracy | 1. Add 2+ items 2. Proceed to checkout overview | Item total, tax, and total match the items in cart | Item total $29.99, tax $2.40, total $32.39 — all correctly calculated | Pass |
 ## Problem User (Known Bug Hunting)
 
 | ID | Test Case | Steps | Expected Result | Actual Result | Pass/Fail |
