@@ -6,28 +6,28 @@ Test cases for Sauce Demo, covering Login, Product Browsing, Cart, and Checkout.
 
 | ID | Test Case | Steps | Expected Result | Actual Result | Pass/Fail |
 |----|-----------|-------|------------------|----------------|-----------|
-| TC-01 | Valid login | 1. Go to saucedemo.com 2. Enter `standard_user` / `secret_sauce` 3. Click Login | User is redirected to the product listing page |Redirected to  |inventory.html, all products displayed |Pass 
-| TC-02 | Invalid password | 1. Enter `standard_user` / wrong password 2. Click Login | Error message is shown, login is rejected |Redirected to |inventory.html, all products displayed |Pass
-| TC-03 | Locked out user | 1. Enter `locked_out_user` / `secret_sauce` 2. Click Login | Error message indicates the user has been locked out |Redirected to |inventory.html, all products displayed  | Pass
-| TC-04 | Empty credentials | 1. Leave username/password blank 2. Click Login | Error message prompts for required fields |Redirected to |inventory.html, all products displayed  |Pass
+| TC-01 | Valid login | 1. Go to saucedemo.com 2. Enter `standard_user` / `secret_sauce` 3. Click Login | User is redirected to the product listing page | Redirected to /inventory.html, all products displayed correctly | Pass |
+| TC-02 | Invalid password | 1. Enter `standard_user` / wrong password 2. Click Login | Error message is shown, login is rejected | Error shown: "Epic sadface: Username and password do not match any user in this service." Login rejected | Pass |
+| TC-03 | Locked out user | 1. Enter `locked_out_user` / `secret_sauce` 2. Click Login | Error message indicates the user has been locked out | Error shown: "Epic sadface: Sorry, this user has been locked out." Login rejected | Pass |
+| TC-04 | Empty credentials | 1. Leave username/password blank 2. Click Login | Error message prompts for required fields | Error shown: "Epic sadface: Username is required." Login rejected | Pass |
 
 ## Product Browsing
 
 | ID | Test Case | Steps | Expected Result | Actual Result | Pass/Fail |
 |----|-----------|-------|------------------|----------------|-----------|
-| TC-05 | Product list displays | 1. Log in as standard_user | All 6 products display with name, image, price, description | Redirected to|inventory.html, all products displayed  |Pass
-| TC-06 | Sort by price (low to high) | 1. Select "Price (low to high)" from sort dropdown | Products reorder from lowest to highest price |Redirected to |inventory.html, all products displayed  |Pass
-| TC-07 | Sort by name (A to Z) | 1. Select "Name (A to Z)" from sort dropdown | Products reorder alphabetically |Redirected to  |inventory.html, all products displayed  |Pass
-| TC-08 | View product detail | 1. Click a product name/image | Product detail page opens with full description and price |Redirected to   |inventory.html, all products displayed  |Pass
+| TC-05 | Product list displays | 1. Log in as standard_user | All 6 products display with name, image, price, description | All products displayed correctly with name, image, price, and description | Pass |
+| TC-06 | Sort by price (low to high) | 1. Select "Price (low to high)" from sort dropdown | Products reorder from lowest to highest price | Products reordered correctly: $7.99, $9.99, $15.99, $15.99... | Pass |
+| TC-07 | Sort by name (A to Z) | 1. Select "Name (A to Z)" from sort dropdown | Products reorder alphabetically | Products reordered correctly alphabetically A-Z | Pass |
+| TC-08 | View product detail | 1. Click a product name/image | Product detail page opens with full description and price | Detail page opened at /inventory-item.html?id=4 with full description and $29.99 price | Pass |
 
 ## Cart
 
 | ID | Test Case | Steps | Expected Result | Actual Result | Pass/Fail |
 |----|-----------|-------|------------------|----------------|-----------|
-| TC-09 | Add item to cart | 1. Click "Add to cart" on a product | Cart icon updates with item count; button changes to "Remove" |Redirected to |inventory.html, all products displayed  |Pass
-| TC-10 | Remove item from cart | 1. Click "Remove" on an added item | Item is removed, cart count decreases |Redirected to |inventory.html, all products displayed  |Pass
-| TC-11 | Cart persists across pages | 1. Add item 2. Navigate to product detail and back | Item remains in cart |Redirected to  | inventory.html, all products displayed  |Pass
-| TC-12 | View cart contents | 1. Click cart icon | Cart page lists all added items with correct names/prices |Redirected to | inventory.html, all products displayed  |Pass
+| TC-09 | Add item to cart | 1. Click "Add to cart" on a product | Cart icon updates with item count; button changes to "Remove" | Cart icon updated to show 1; button changed to "Remove" | Pass |
+| TC-10 | Remove item from cart | 1. Click "Remove" on an added item | Item is removed, cart count decreases | Item removed, cart badge cleared, button reverted to "Add to cart" | Pass |
+| TC-11 | Cart persists across pages | 1. Add item 2. Navigate to product detail and back | Item remains in cart | Item remained in cart, badge still showed 1 after navigating away and back | Pass |
+| TC-12 | View cart contents | 1. Click cart icon | Cart page lists all added items with correct names/prices | Cart page displayed item with correct qty (1), name, and price ($29.99) | Pass |
 
 ## Checkout
 
