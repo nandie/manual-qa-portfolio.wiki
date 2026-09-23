@@ -40,7 +40,6 @@ Test cases for Sauce Demo, covering Login, Product Browsing, Cart, and Checkout.
 | TC-16 | Order summary accuracy | 1. Add 2+ items 2. Proceed to checkout overview | Item total, tax, and total match the items in cart | Item total $29.99, tax $2.40, total $32.39 — all correctly calculated | Pass |
 ## Problem User (Known Bug Hunting)
 
-## Problem User (Known Bug Hunting)
 
 | ID | Test Case | Steps | Expected Result | Actual Result | Pass/Fail |
 |----|-----------|-------|------------------|----------------|-----------|
