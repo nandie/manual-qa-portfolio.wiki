@@ -40,8 +40,10 @@ Test cases for Sauce Demo, covering Login, Product Browsing, Cart, and Checkout.
 | TC-16 | Order summary accuracy | 1. Add 2+ items 2. Proceed to checkout overview | Item total, tax, and total match the items in cart | Item total $29.99, tax $2.40, total $32.39 — all correctly calculated | Pass |
 ## Problem User (Known Bug Hunting)
 
+## Problem User (Known Bug Hunting)
+
 | ID | Test Case | Steps | Expected Result | Actual Result | Pass/Fail |
 |----|-----------|-------|------------------|----------------|-----------|
-| TC-17 | Login as problem_user | 1. Log in with `problem_user` / `secret_sauce` | Should behave like standard_user | | |
-| TC-18 | Product images (problem_user) | 1. Browse products as problem_user | Product images should be unique per product | | |
-| TC-19 | Add to cart (problem_user) | 1. Try adding items to cart as problem_user | Items should add correctly | | |
+| TC-17 | Login as problem_user | 1. Log in with `problem_user` / `secret_sauce` | Should behave like standard_user | Login succeeded, redirected to product page normally | Pass |
+| TC-18 | Product images (problem_user) | 1. Browse products as problem_user | Product images should be unique per product | All products displayed the same incorrect image (a dog holding a tennis ball) instead of their correct unique photos | Fail |
+| TC-19 | Add to cart (problem_user) | 1. Try adding items to cart as problem_user | Items should add correctly | Item added successfully, cart count updated to 2, button changed to "Remove" | Pass |
